@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, User } from 'lucide-react';
 import { Button } from './ui/button';
+import { useAuth } from '../context/AuthContext';
 
 const Header = () => {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const { isAuthenticated, user } = useAuth();
 
   return (
     <header className="fixed top-0 left-0 right-0 bg-white shadow-sm z-50">
@@ -55,10 +57,21 @@ const Header = () => {
             </div>
           </nav>
 
-          {/* Login Button */}
-          <Button className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-md font-medium">
-            Login
-          </Button>
+          {/* Auth Buttons */}
+          {isAuthenticated ? (
+            <Link to={user?.role === 'admin' ? '/admin/dashboard' : '/dashboard'}>
+              <Button className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-md font-medium gap-2">
+                <User className="w-4 h-4" />
+                {user?.name}
+              </Button>
+            </Link>
+          ) : (
+            <Link to="/login">
+              <Button className="bg-amber-500 hover:bg-amber-600 text-white px-6 py-2 rounded-md font-medium">
+                Login
+              </Button>
+            </Link>
+          )}
         </div>
       </div>
     </header>
