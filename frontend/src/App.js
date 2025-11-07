@@ -1,6 +1,10 @@
 import React from 'react';
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { Toaster } from './components/ui/toaster';
+import ProtectedRoute from './components/ProtectedRoute';
+
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import FeaturesSection from './components/FeaturesSection';
@@ -10,6 +14,10 @@ import WhyChooseSection from './components/WhyChooseSection';
 import LeadershipSection from './components/LeadershipSection';
 import CTASection from './components/CTASection';
 import Footer from './components/Footer';
+
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
 
 const Home = () => {
   return (
@@ -30,15 +38,30 @@ const Home = () => {
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<Home />} />
-        <Route path="/life-at-gos" element={<Home />} />
-        <Route path="/campuses" element={<Home />} />
-        <Route path="/admissions" element={<Home />} />
-        <Route path="/contact" element={<Home />} />
-        <Route path="/gallery" element={<Home />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<Home />} />
+          <Route path="/life-at-gos" element={<Home />} />
+          <Route path="/campuses" element={<Home />} />
+          <Route path="/admissions" element={<Home />} />
+          <Route path="/contact" element={<Home />} />
+          <Route path="/gallery" element={<Home />} />
+          
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          
+          <Route 
+            path="/dashboard" 
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            } 
+          />
+        </Routes>
+        <Toaster />
+      </AuthProvider>
     </BrowserRouter>
   );
 }
