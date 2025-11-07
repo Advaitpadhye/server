@@ -19,6 +19,13 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminUsers from './pages/admin/AdminUsers';
+import AdminAdmissions from './pages/admin/AdminAdmissions';
+import AdminContacts from './pages/admin/AdminContacts';
+import AdminGallery from './pages/admin/AdminGallery';
+import AdminAnnouncements from './pages/admin/AdminAnnouncements';
+
 const Home = () => {
   return (
     <div className="min-h-screen">
@@ -56,6 +63,56 @@ function App() {
             element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            } 
+          />
+
+          {/* Admin Routes */}
+          <Route 
+            path="/admin/dashboard" 
+            element={
+              <ProtectedRoute adminOnly>
+                <AdminDashboard />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/admin/users" 
+            element={
+              <ProtectedRoute adminOnly>
+                <AdminUsers />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/admin/admissions" 
+            element={
+              <ProtectedRoute adminOnly>
+                <AdminAdmissions />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/admin/contacts" 
+            element={
+              <ProtectedRoute adminOnly>
+                <AdminContacts />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/admin/gallery" 
+            element={
+              <ProtectedRoute adminOnly>
+                <AdminGallery />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/admin/announcements" 
+            element={
+              <ProtectedRoute adminOnly>
+                <AdminAnnouncements />
               </ProtectedRoute>
             } 
           />
